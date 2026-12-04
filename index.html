@@ -2589,6 +2589,7 @@
 
       // projects
       var P = [
+        { t: 'Protein Sequence Prediction', g: 'Deep learning', d: 'Predicts protein secondary structure from amino acid sequences, with detailed Q8 and grouped Q3 views.', u: 'ProteinSequence.Prediction', img: 'protein-sequence-prediction.jpg' },
         { t: 'AutoInsight', g: 'Full-stack', d: 'CSV in, insight out. Correlations, missing-value checks, two sentiment models and OpenAI summaries.', u: 'AutoInsight', a: 'bars', h: [40, 66, 48, 88, 58, 76] },
         { t: 'Retinal Glaucoma Segmentation', g: 'Deep learning', d: 'A U-Net that outlines the optic disc and cup, benchmarked across nine experiments.', u: 'Retinal-Glaucoma_segmentation', a: 'fund' },
         { t: 'PCLI', g: 'Machine learning', d: 'Predictive customer lifecycle intelligence. Churn on 7,043 customers, explained with SHAP and LIME.', u: 'PCLI-Predictive_Customer_Lifecycle_Intelligence', a: 'line', c: '#e0622d', p: 'M0 80C40 70 60 40 100 50S160 90 200 40S260 20 300 30' },
@@ -2596,6 +2597,7 @@
         { t: 'TaskFlow', g: 'Backend', d: 'A multi-user task API with JWT auth, role-based access and errors that explain themselves.', u: 'TaskFlow_Collaborative-Task-Management-API', a: 'kan' }
       ];
       function art(p) {
+        if (p.img) return '<div class="art shot"><img src="' + p.img + '" alt="Protein sequence prediction interface showing amino acid sequence input and Q8 and Q3 structure views" loading="lazy" decoding="async" style="object-fit:cover;object-position:center"></div>';
         var im = window.PIMG && window.PIMG[p.t]; if (im) return '<div class="art shot" style="--bg:' + im.bg + '"><img data-k="' + p.t + '" alt="' + p.t + ' screenshot" decoding="async" style="object-fit:' + im.fit + ';object-position:' + im.pos + '"></div>';
         if (p.a === 'bars') return '<div class="art bars">' + p.h.map(function (v) { return '<i style="height:' + v + '%"></i>' }).join('') + '</div>';
         if (p.a === 'fund') return '<div class="art fund"><i></i></div>';
